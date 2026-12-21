@@ -1,6 +1,5 @@
 'use strict';
 const clock=document.getElementById('clock');function tick(){clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}tick();setInterval(tick,60000);document.getElementById('year').textContent=new Date().getFullYear();
-const heatmap=document.getElementById('heatmap');for(let i=0;i<48;i++)heatmap.appendChild(document.createElement('i'));
 const canvas=document.getElementById('sculpture'),ctx=canvas.getContext('2d'),motion=document.getElementById('motion');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,visible=true,w=0,h=0,angle=.4,pointerX=0,pointerY=0,frame=0,last=0;const points=[];
 for(let u=0;u<Math.PI*2;u+=Math.PI/100){for(let v=0;v<Math.PI*2;v+=Math.PI/24){const r=1.55+.5*Math.cos(v);points.push([r*Math.cos(u),r*Math.sin(u),.5*Math.sin(v),v,u]);}}
