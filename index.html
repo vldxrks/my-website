@@ -8,44 +8,20 @@
   <title>Vlad Rukasov | Python Developer</title>
   <link rel="canonical" href="https://vldxrks.github.io/my-website/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ccff66'/%3E%3Ctext x='20' y='73' font-size='72' font-family='Arial' fill='%23151613'%3Ev%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=archive2">
 </head>
 <body>
-  <a class="skip" href="#projects">Skip to projects</a>
-  <header class="header">
-    <a class="logo" href="#top" aria-label="Vlad Rukasov, back to top">vld</a>
-    <nav aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-    </nav>
+  <header class="mast">
+    <a class="identity" href="#top">Vlad Rukasov<span>Software developer</span></a>
+    <nav aria-label="Portfolio navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
   </header>
-
   <main>
-    <div id="top"><div id="project-book"></div></div>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-top">
-        <p class="eyebrow"><i aria-hidden="true"></i> PYTHON DEVELOPER</p>
-        <p class="location">KYIV, UKRAINE <span id="clock"></span></p>
-      </div>
-      <div class="hero-body">
-        <div class="hero-copy">
-          <h1 id="hero-title">Vlad<br><em>Rukasov.</em></h1>
-          <div class="intro">
-            <span class="intro-mark" aria-hidden="true">↳</span>
-            <p>I build web apps, APIs and Telegram bots. Explore the demos and source code below.</p>
-          </div>
-          <a class="primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
-        </div>
-        <div class="art">
-          <canvas id="sculpture" aria-hidden="true"></canvas>
-          <div class="art-caption">
-            <button id="motion" type="button" aria-pressed="false" aria-label="Pause animation">Ⅱ</button>
-          </div>
-        </div>
-      </div>
+    <section id="top" aria-label="Interactive portfolio">
+      <div class="desk-title"><span>Vlad Rukasov</span><h1>Project<br><em>archive.</em></h1></div>
+      <div id="project-book"></div>
     </section>
-
+    <div id="reader">
+      <nav class="reader-controls" aria-label="Reader navigation"><a href="#projects">← Project book</a><span id="position"></span><a id="next-project" href="#projects">Next project →</a></nav>
     <section class="projects section" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <h2 id="projects-title">Projects</h2>
@@ -162,7 +138,7 @@
       <div class="about-title">
         <h2 id="about-title">About me</h2>
       </div>
-      <div class="about-copy">
+      <div class="about-copy"><p>I build web apps, APIs and Telegram bots. Explore the demos and source code below.</p>
         <p class="lead">I’m a software engineering student in Kyiv. Most of my work is in Python, with Django for larger apps and Flask for smaller ones.</p>
         <p>I use PostgreSQL or SQLite depending on the project. Each project’s README explains how to run it locally.</p>
       </div>
@@ -181,13 +157,9 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
-
-  <footer>
-    <span>© <span id="year">2026</span> Vlad Rukasov</span>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </footer>
-  <script defer src="book.js"></script>
-  <script src="app.js" defer></script>
+  <footer><span>Kyiv, Ukraine</span><span>© Vlad Rukasov</span></footer>
+  <script defer src="book.js?v=archive2"></script>
 </body>
 </html>

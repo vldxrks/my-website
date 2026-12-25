@@ -38,6 +38,7 @@ export type FrostedFolderLookbookProps = {
   paper?: string
   /** Stage colour. */
   background?: string
+  requestedOpen?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   height?: string
@@ -274,6 +275,7 @@ export function FrostedFolderLookbook({
   tint = "#62c8d4",
   paper = "#f3f7f9",
   background = "#090a08",
+  requestedOpen,
   defaultOpen = false,
   onOpenChange,
   height = "100svh",
@@ -413,11 +415,15 @@ export function FrostedFolderLookbook({
     [kick, onOpenChange],
   )
 
+  React.useEffect(() => {
+    if (requestedOpen !== undefined && requestedOpen !== m.current.open) toggle(requestedOpen)
+  }, [requestedOpen, toggle])
+
   // Escape closes it wherever the focus is
   React.useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && rootRef.current?.offsetHeight) {
         if (rootRef.current?.contains(document.activeElement)) rootRef.current.querySelector<HTMLButtonElement>(".ffl-hint")?.focus()
         toggle(false)
       }
