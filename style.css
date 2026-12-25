@@ -119,3 +119,17 @@ footer { padding: 30px 0; flex-wrap: wrap; }
   .project { transition: none; }
   .project:hover { transform: none; }
 }
+
+#project-book { overflow: hidden; border-radius: 24px; }
+#project-book .ffl-open .ffl-sheet { cursor: pointer; }
+#project-book .ffl-photo img { object-position: top center; }
+#project-book .ffl-name { letter-spacing: .01em; }
+#project-book .ffl-hint { min-height: 44px; color: #f0f7f6; }
+#top:has(.ffl-root) + .hero { margin-top: 24px; }
+@media (max-width: 700px) {
+  #project-book .ffl-name { white-space: normal; }
+}
+
+@media (scripting: enabled) {
+  #project-book { min-height: clamp(460px, calc(100svh - 108px), 900px); }
+}
