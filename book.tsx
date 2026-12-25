@@ -2,13 +2,15 @@ import * as React from "react"
 import { createRoot } from "react-dom/client"
 import { FrostedFolderLookbook } from "./components/ui/frosted-folder-lookbook"
 
+import { setupGallery } from "./gallery"
+
 const projects = Array.from(document.querySelectorAll<HTMLElement>("article.project"))
 const sheets = projects.map((article, index) => {
-  const image = article.querySelector<HTMLImageElement>(".project-screen img")!
+  setupGallery(article)
   return {
     href: "#" + article.id,
-    image: image.getAttribute("src")!,
-    alt: image.alt,
+    image: "images/covers/" + article.id + "-cover.webp",
+    alt: "",
     title: article.querySelector("h3")!.textContent!,
     detail: article.querySelector(".tags li")?.textContent ?? "",
     code: String(index + 1).padStart(2, "0"),
@@ -36,8 +38,8 @@ function renderRoute() {
     else a.removeAttribute("aria-current")
   })
   root.render(<FrostedFolderLookbook
-    sheets={sheets} title="Project archive" subtitle="Vlad Rukasov" line="Software development"
-    footer="Selected work" wordmark="vld" openLabel="Open the archive" closeLabel="Close the archive"
+    sheets={sheets} title="portfolio" subtitle="Vlad Rukasov" line="Software development"
+    footer="Selected work" wordmark="vld" openLabel="Open portfolio" closeLabel="Close portfolio"
     requestedOpen={opened} defaultOpen={opened} height="max(460px, calc(100svh - 112px))"
     onOpenChange={open => {
       if (!document.body.matches('[data-view="reader"]') && open !== (location.hash === "#projects")) {
